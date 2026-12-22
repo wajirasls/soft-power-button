@@ -1,0 +1,7 @@
+build/
+debug.keystore
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
