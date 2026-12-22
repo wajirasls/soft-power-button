@@ -40,6 +40,6 @@ if [ ! -f debug.keystore ]; then
         -dname "CN=Android Debug,O=Android,C=US"
 fi
 $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-    --out $OUT/Rebooter.apk $OUT/app-aligned.apk
+    --out $OUT/SoftPower.apk $OUT/app-aligned.apk
 
-echo "Built: $OUT/Rebooter.apk"
+echo "Built: $OUT/SoftPower.apk"

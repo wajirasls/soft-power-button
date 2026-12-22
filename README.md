@@ -1,6 +1,6 @@
-# Rebooter
+# Soft Power
 
-A tiny Android app that shuts down or restarts your tablet with one tap.
+A soft power button for your tablet: shut down or restart with one tap.
 Built and tested on an Amazon Fire tablet, but it works on any Android
 device (Android 6.0+).
 
@@ -14,7 +14,7 @@ device (Android 6.0+).
 
 Android deliberately gives normal apps almost no power over the device
 state. There is **no public shutdown API at all**, and restart is only
-available to privileged apps. Rebooter therefore tries every legitimate
+available to privileged apps. Soft Power therefore tries every legitimate
 route, in order, and falls back gracefully:
 
 | Route | Shutdown | Restart | Setup needed |
@@ -25,7 +25,7 @@ route, in order, and falls back gracefully:
 
 ### How the accessibility route works
 
-With the Rebooter accessibility service enabled, tapping **SHUT DOWN**:
+With the Soft Power accessibility service enabled, tapping **SHUT DOWN**:
 
 1. Calls `performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)` to open the
    system power menu.
@@ -45,13 +45,13 @@ Safety properties:
 
 ### Option A: download the APK
 
-Copy `Rebooter.apk` to the device (or host it on a local web page),
+Copy `SoftPower.apk` to the device (or host it on a local web page),
 open it from the Files app and allow "Install unknown apps" when asked.
 
 ### Option B: ADB
 
 ```bash
-adb install -r Rebooter.apk
+adb install -r SoftPower.apk
 ```
 
 ---
@@ -60,20 +60,21 @@ adb install -r Rebooter.apk
 
 ### Accessibility (recommended, no root)
 
-1. Open Rebooter.
+1. Open Soft Power.
 2. Tap a button → **Open accessibility settings**.
-3. Settings → Accessibility → **Rebooter** → enable it and confirm.
+3. Settings → Accessibility → **Soft Power** → enable it and confirm.
 4. If the toggle is greyed out ("restricted setting"), first allow it:
    App info → ⋮ → **Allow restricted settings** (Android 11+ sideloads).
 
 ### Root (optional)
 
-Install Magisk/KernelSU and grant root to Rebooter when prompted.
+Install Magisk/KernelSU and grant root to Soft Power when prompted.
 Shutdown then works directly via `su -c reboot -p`.
 
 ### Device Owner (optional, restart only)
 
-On a device without accounts set up, over USB debugging:
+On a device without accounts set up, over USB debugging
+(package id stays `dev.wajira.reboot` for update compatibility):
 
 ```bash
 adb shell dpm set-device-owner dev.wajira.reboot/.AdminReceiver
@@ -96,7 +97,7 @@ export ANDROID_HOME=/path/to/android-sdk
 ./build.sh
 ```
 
-The signed APK is written to `build/Rebooter.apk` (debug keystore,
+The signed APK is written to `build/SoftPower.apk` (debug keystore,
 generated on first build).
 
 ---
